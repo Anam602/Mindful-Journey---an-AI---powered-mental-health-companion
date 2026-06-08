@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-body bg-cream text-ink antialiased;
+    background-image:
+      radial-gradient(at 5% 0%, rgba(95, 138, 95, 0.10) 0%, transparent 50%),
+      radial-gradient(at 95% 100%, rgba(196, 117, 56, 0.10) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/70 backdrop-blur rounded-2xl shadow-card border border-white/60 p-6;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl
+           bg-sage-700 text-cream font-medium tracking-wide
+           hover:bg-sage-800 active:scale-[0.98] transition
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl
+           bg-white/60 border border-sage-200 text-sage-800 font-medium
+           hover:bg-white transition;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl
+           bg-red-700 text-cream font-medium hover:bg-red-800 transition
+           disabled:opacity-50;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl bg-white/80
+           border border-sage-200 focus:border-sage-500
+           focus:outline-none focus:ring-2 focus:ring-sage-300/40 transition;
+  }
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+}
+
+/* react-calendar overrides for our theme */
+.react-calendar {
+  background: transparent !important;
+  border: none !important;
+  font-family: inherit !important;
+  width: 100% !important;
+}
+.react-calendar__tile {
+  border-radius: 10px !important;
+  padding: 0.6em 0.4em !important;
+}
+.react-calendar__tile--active {
+  background: #456e45 !important;
+  color: #F6F1E7 !important;
+}
+.react-calendar__tile--now {
+  background: rgba(196, 117, 56, 0.15) !important;
+}
+.react-calendar__tile:hover {
+  background: rgba(95, 138, 95, 0.15) !important;
+}
+.react-calendar__navigation button {
+  font-weight: 600;
+}
+.has-entry::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c47538;
+  margin: 2px auto 0;
+}

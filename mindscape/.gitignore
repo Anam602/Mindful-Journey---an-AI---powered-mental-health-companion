@@ -1,0 +1,25 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+*.egg-info/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+.vite/
+.env
+.env.local
+
+# --- Editors ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Cached ML models (HF) ---
+.cache/
+
+# --- Logs ---
+*.log
